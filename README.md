@@ -1,22 +1,22 @@
 # Waste Container Placer
 
-Proyecto de una hackathon de IA de la Universidad de Oviedo. El reto era colocar contenedores en un mapa para que la distancia total de las viviendas a su contenedor más cercano fuera lo menor posible.
+This project started at an AI hackathon at the University of Oviedo. The goal is to place waste containers on a grid and minimise the total distance from each home to its nearest container.
 
-## Cómo funciona
+## How it works
 
-Python busca casillas libres junto a una carretera y envía a Gemini una selección de candidatas. Gemini propone coordenadas. El código comprueba que las posiciones sean distintas, libres y adyacentes a una carretera, y calcula la suma de distancias Manhattan. En cada intento, el modelo recibe información de la evaluación anterior y el programa conserva la mejor propuesta válida.
+Python selects empty cells next to roads and sends a shortlist to Gemini. Gemini suggests coordinates. The script checks that the positions are distinct, empty, and next to a road, then adds up the Manhattan distances. The model receives feedback on each proposal for the next attempt, and the script keeps the best valid result.
 
-Está hecho en Python con LlamaIndex y la API de Gemini. Esta versión usa `gemini-3.5-flash-lite`.
+The project uses Python, LlamaIndex, and the Gemini API. This version uses `gemini-3.5-flash-lite`.
 
-## Cómo probarlo
+## Getting started
 
-Desde la carpeta del repositorio, instala las dependencias con Python 3.10 o posterior.
+From the repository folder, install the dependencies with Python 3.10 or later.
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Copia `.env.example` a `.env` y pon tu clave de Google AI Studio en `GOOGLE_API_KEY`. En PowerShell puedes usar `Copy-Item .env.example .env`.
+Copy `.env.example` to `.env` and set `GOOGLE_API_KEY` to your Google AI Studio API key. In PowerShell, use `Copy-Item .env.example .env`.
 
 ```bash
 python container_placer.py
@@ -27,13 +27,13 @@ python container_placer.py 3
 python container_placer.py 4
 ```
 
-El primer comando ejecuta el caso `0`. Se hacen cuatro intentos por defecto. Puedes añadir `--intentos 1` para una prueba rápida. Si se encuentra una solución válida, el programa crea `salidas/` y guarda un mapa con el nombre de la entrada. Repetir un caso sobrescribe su salida anterior.
+The first command runs case `0`. The script makes four attempts by default. Add `--intentos 1` for a quick test. If it finds a valid solution, it saves the map in `salidas/` using the input filename. Running the same case again overwrites its previous output.
 
-## Casos
+## Input maps
 
-Los mapas `1.txt` a `4.txt` son los del proyecto original. El caso `0` es un mapa sintético para empezar.
+Maps `1.txt` to `4.txt` come from the original project. Case `0` is a small synthetic map for a first run.
 
-| Caso | Archivo | Tamaño | Contenedores |
+| Case | File | Grid size | Containers |
 | --- | --- | --- | ---: |
 | 0 | `0.txt` | 10 × 10 | 2 |
 | 1 | `1.txt` | 20 × 21 | 3 |
@@ -41,20 +41,20 @@ Los mapas `1.txt` a `4.txt` son los del proyecto original. El caso `0` es un map
 | 3 | `3.txt` | 40 × 40 | 5 |
 | 4 | `4.txt` | 76 × 75 | 6 |
 
-## Primeras pruebas con Gemini
+## Initial results with Gemini
 
-Una ejecución por mapa con Gemini 3.5 Flash-Lite y cuatro intentos en cada una. La puntuación es la suma de distancias y se compara dentro del mismo caso. El tiempo total incluye la preparación del mapa, las llamadas al modelo y la validación.
+I ran each map once with Gemini 3.5 Flash-Lite, with four attempts per run. The score is the sum of distances, so compare scores within the same case. Total runtime includes map preparation, model calls, and validation.
 
-| Caso | Propuestas válidas | Mejor puntuación | Tiempo total |
+| Case | Valid proposals | Best score | Total runtime |
 | --- | ---: | ---: | ---: |
-| 0 | 4/4 | 26 | 8,72 s |
-| 1 | 4/4 | 711 | 7,32 s |
-| 2 | 4/4 | 1824 | 7,56 s |
-| 3 | 4/4 | 4133 | 7,56 s |
-| 4 | 4/4 | 21174 | 8,59 s |
+| 0 | 4/4 | 26 | 8.72 s |
+| 1 | 4/4 | 711 | 7.32 s |
+| 2 | 4/4 | 1824 | 7.56 s |
+| 3 | 4/4 | 4133 | 7.56 s |
+| 4 | 4/4 | 21174 | 8.59 s |
 
-Son resultados de una primera ejecución, así que los tiempos y las puntuaciones pueden variar al repetirla.
+Scores and runtimes may vary between runs.
 
-## Origen
+## Project history
 
-Este proyecto se separó del [repositorio original de las hackatones](https://github.com/sergiomaray/ai-hackathon-gemini), donde se conserva el historial previo.
+This project started in the [original hackathon repository](https://github.com/sergiomaray/ai-hackathon-gemini), which contains the earlier commit history.
